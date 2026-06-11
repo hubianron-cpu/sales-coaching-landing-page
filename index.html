@@ -1,0 +1,2479 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>השיטה של Ron Hubian למאמנים ויועצים</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap');
+
+    /*
+      עריכה מהירה:
+      1. שינוי מספר או הודעת וואטסאפ: חפשו את whatsappLink ועדכנו את הקישור.
+      2. Sticky CTA במובייל: חפשו את sticky-whatsapp ועדכנו את הטקסט או הקישור הדביק.
+      3. שינוי טקסטים: חפשו את ההערות HERO, PERSONAL, WHY, COST, STORY, METHOD, RESULT, PROOF, URGENCY, FAQ, FINAL CTA.
+      4. הקוד self-contained ומוכן להדבקה ב-WordPress / Elementor HTML widget.
+    */
+
+    :root {
+      --font-main: 'Assistant', sans-serif;
+      --color-bg: #0B0B0B;
+      --color-white: #FFFFFF;
+      --color-text: #EAEAEA;
+      --color-muted: #B8B8B8;
+      --color-gold: #D4AF37;
+      --radius-lg: 24px;
+      --black: #0B0B0B;
+      --black-soft: #101010;
+      --card: #131313;
+      --white: #FFFFFF;
+      --gold: #D4AF37;
+      --text: rgba(255, 255, 255, 0.92);
+      --muted: rgba(255, 255, 255, 0.68);
+      --line: rgba(255, 255, 255, 0.12);
+      --gold-line: rgba(212, 175, 55, 0.38);
+      --gold-soft: rgba(212, 175, 55, 0.1);
+      --shadow: 0 28px 90px rgba(0, 0, 0, 0.46);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .lp-page {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--black);
+    }
+
+    .hero,
+    .section,
+    .final-cta {
+      width: 100%;
+      padding: 72px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero {
+      min-height: 96vh;
+      display: grid;
+      align-items: center;
+      border-top: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.13), transparent 28rem),
+        linear-gradient(180deg, #111111 0%, var(--black) 76%);
+      padding-top: 64px;
+      padding-bottom: 72px;
+    }
+
+    .section {
+      background: var(--black);
+    }
+
+    .section.alt {
+      background: var(--black-soft);
+    }
+
+    .inner {
+      width: min(100%, 1200px);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .narrow {
+      width: min(100%, 720px);
+      margin: 0 auto;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-areas:
+        "eyebrow"
+        "title"
+        "subtitle"
+        "visual"
+        "pain"
+        "sharp"
+        "cta";
+      gap: 0;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: contents;
+    }
+
+    .hero .eyebrow {
+      grid-area: eyebrow;
+    }
+
+    .hero h1 {
+      grid-area: title;
+    }
+
+    .hero-sub {
+      grid-area: subtitle;
+    }
+
+    .hero-visual {
+      position: relative;
+      grid-area: visual;
+      width: min(90%, 430px);
+      margin: 24px auto;
+      isolation: isolate;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 9% -6% -7% 10%;
+      z-index: -1;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.18), transparent 62%);
+      filter: blur(10px);
+    }
+
+    .hero-image {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-note {
+      max-width: 390px;
+      margin: 18px auto 0;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(11, 11, 11, 0.76);
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .hero-caption {
+      display: block;
+      margin: 12px auto 0;
+      color: var(--color-muted);
+      font-size: clamp(.88rem, 2.6vw, .98rem);
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .gold,
+    .gold-text {
+      color: var(--color-gold);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      word-spacing: normal;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+      color: var(--color-white);
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      max-width: 920px;
+      font-size: clamp(2.25rem, 10vw, 4.5rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      max-width: 800px;
+      font-size: clamp(1.75rem, 7vw, 3rem);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      font-size: clamp(1.375rem, 5vw, 1.875rem);
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: normal;
+      margin-bottom: 12px;
+    }
+
+    .divider-small {
+      display: block;
+      width: 42px;
+      height: 2px;
+      background: var(--color-gold);
+      margin: 0 auto 22px;
+      border-radius: 99px;
+    }
+
+    .hero-sub {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--color-text);
+      font-size: clamp(1.08rem, 4.6vw, 1.32rem);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .copy {
+      max-width: 610px;
+      margin: 22px auto 0;
+      color: var(--color-text);
+      font-size: clamp(1.0625rem, 3.8vw, 1.25rem);
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .why-section {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.07), transparent 30rem),
+        var(--black);
+    }
+
+    .why-panel,
+    .proof-panel,
+    .faq-panel {
+      width: min(100%, 860px);
+      margin: 42px auto 0;
+      padding: clamp(34px, 6vw, 56px) clamp(22px, 5vw, 46px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.018));
+      box-shadow: 0 24px 76px rgba(0, 0, 0, 0.34);
+    }
+
+    .sharp {
+      grid-area: sharp;
+      max-width: 700px;
+      margin: 40px auto 0;
+      color: var(--white);
+      font-size: clamp(1.12rem, 4.2vw, 1.4rem);
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .pain-list,
+    .result-list {
+      display: grid;
+      gap: 12px;
+      width: min(100%, 720px);
+      margin: 46px auto 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero .pain-list {
+      grid-area: pain;
+    }
+
+    .hero .cta-row {
+      grid-area: cta;
+    }
+
+    .pain-list li,
+    .result-list li {
+      padding: 17px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--color-text);
+      font-size: clamp(1.0625rem, 3.7vw, 1.16rem);
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 48px;
+    }
+
+    .cta {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: min(100%, 590px);
+      min-height: 78px;
+      padding: 20px 34px;
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #D4AF37 0%, #E7C65B 100%);
+      color: #0B0B0B;
+      font-size: clamp(1.1rem, 3vw, 1.3rem);
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: normal;
+      box-shadow: 0 12px 40px rgba(212, 175, 55, 0.18);
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .cta:hover,
+    .cta:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 55px rgba(212, 175, 55, 0.26);
+      outline: none;
+    }
+
+    .cta + .micro,
+    .cta-row .micro {
+      margin-top: 14px;
+      text-align: center;
+      color: #B8B8B8;
+      font-size: clamp(.92rem, 2.8vw, 1rem);
+      line-height: 1.6;
+    }
+
+    .micro {
+      max-width: 430px;
+      color: var(--color-muted);
+      font-size: clamp(.92rem, 2.8vw, 1rem);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .cost-section {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08), transparent 34rem),
+        var(--black);
+    }
+
+    .cost-section .copy {
+      max-width: 680px;
+      margin-top: 24px;
+      font-size: clamp(1.1rem, 3.8vw, 1.28rem);
+      line-height: 1.8;
+    }
+
+    .cost-grid,
+    .proof-list {
+      display: grid;
+      gap: 14px;
+      width: min(100%, 860px);
+      margin: 42px auto 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cost-item,
+    .proof-list li,
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--color-text);
+    }
+
+    .cost-item {
+      padding: 28px 22px;
+    }
+
+    .cost-item h3 {
+      color: var(--color-gold);
+      font-size: clamp(1.25rem, 3.4vw, 1.55rem);
+      margin-bottom: 14px;
+    }
+
+    .cost-item p {
+      max-width: 320px;
+      margin: 0 auto;
+      color: var(--color-text);
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .personal-story-section {
+      background: var(--black-soft);
+    }
+
+    .premium-story-card,
+    .urgency-box {
+      width: min(100%, 820px);
+      margin: 0 auto;
+      padding: clamp(40px, 7vw, 72px) clamp(22px, 5vw, 54px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08), rgba(255, 255, 255, 0.025));
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+    }
+
+    .premium-story-card .copy {
+      max-width: 680px;
+      margin-top: 24px;
+    }
+
+    .small-cta {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 16px 22px;
+      border: 1px solid var(--gold-line);
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--white);
+      font-size: clamp(1rem, 3.5vw, 1.1rem);
+      font-weight: 700;
+    }
+
+    .method-grid {
+      display: grid;
+      gap: 32px;
+      width: min(100%, 920px);
+      margin: 48px auto 0;
+      align-items: stretch;
+    }
+
+    .method-subtitle {
+      max-width: 680px;
+      margin: 18px auto 0;
+      color: var(--color-text);
+      font-size: clamp(1.06rem, 3.2vw, 1.2rem);
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .method-card {
+      position: relative;
+      overflow: hidden;
+      padding: 52px 30px 46px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.10), transparent 42%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .method-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.45), rgba(255, 255, 255, 0.05));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .method-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.48), 0 0 36px rgba(212, 175, 55, 0.10);
+    }
+
+    .method-number {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(212, 175, 55, 0.62);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.07));
+      color: var(--gold);
+      box-shadow: 0 0 34px rgba(212, 175, 55, 0.11);
+      font-size: 3.35rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .method-card h3 {
+      font-size: clamp(1.65rem, 4vw, 2.1rem);
+      margin-bottom: 14px;
+    }
+
+    .method-card h3::after {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 2px;
+      margin: 14px auto 0;
+      background: var(--color-gold);
+      border-radius: 99px;
+    }
+
+    .method-card p {
+      max-width: 270px;
+      margin: 0 auto;
+      color: #EAEAEA;
+      font-size: clamp(1.08rem, 3vw, 1.18rem);
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .final-cta {
+      background:
+        radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.12), transparent 29rem),
+        var(--black);
+      padding-bottom: 126px;
+    }
+
+    .proof-section {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06), transparent 32rem),
+        var(--black);
+    }
+
+    .proof-list {
+      margin-top: 0;
+    }
+
+    .proof-list li {
+      padding: 20px 22px;
+      font-size: clamp(1.04rem, 3.2vw, 1.14rem);
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .faq-section {
+      background: var(--black);
+    }
+
+    .faq-panel {
+      display: grid;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .faq-item {
+      padding: 24px 22px;
+    }
+
+    .faq-item h3 {
+      font-size: clamp(1.18rem, 3.4vw, 1.45rem);
+      margin-bottom: 12px;
+    }
+
+    .faq-item p {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--color-text);
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .final-cta .cta {
+      margin-top: 34px;
+    }
+
+    .sticky-whatsapp {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .hero,
+      .section,
+      .final-cta {
+        padding-right: 34px;
+        padding-left: 34px;
+      }
+
+      .section {
+        padding-top: 104px;
+        padding-bottom: 104px;
+      }
+
+      .method-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cost-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .hero {
+        min-height: 95vh;
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+
+      .hero .inner {
+        width: min(100%, 1260px);
+      }
+
+      .hero-layout {
+        grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.1fr);
+        grid-template-areas:
+          "visual eyebrow"
+          "visual title"
+          "visual subtitle"
+          "visual pain"
+          "visual sharp"
+          "visual cta";
+        column-gap: clamp(40px, 5vw, 80px);
+        direction: ltr;
+        text-align: center;
+      }
+
+      .hero-layout > * {
+        direction: rtl;
+      }
+
+      .hero-copy {
+        display: contents;
+      }
+
+      .hero-copy h1,
+      .hero-copy .hero-sub,
+      .hero-copy .sharp,
+      .hero-copy .pain-list {
+        margin-right: auto;
+        margin-left: auto;
+        text-align: center;
+      }
+
+      .hero-copy .cta-row {
+        align-items: center;
+      }
+
+      .hero-copy .eyebrow {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        width: min(100%, 420px);
+        margin: 0 auto;
+      }
+
+      .hero-image {
+        max-height: 520px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(3.5rem, 5.2vw, 4.5rem);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        min-height: auto;
+      }
+
+      .inner {
+        width: min(100%, 920px);
+        padding: 0 22px;
+      }
+
+      .hero-layout {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .hero-visual {
+        width: min(88%, 400px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero,
+      .section,
+      .final-cta {
+        padding-right: 20px;
+        padding-left: 20px;
+      }
+
+      .inner {
+        width: 100%;
+        padding: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 9.8vw, 2.75rem);
+        line-height: 1.12;
+      }
+
+      h2 {
+        font-size: clamp(1.75rem, 8vw, 2.125rem);
+      }
+
+      .hero-visual {
+        width: min(90%, 360px);
+        margin: 24px auto;
+      }
+
+      .hero-image {
+        max-height: 360px;
+      }
+
+      .pain-list,
+      .result-list {
+        margin-top: 34px;
+      }
+
+      .method-grid {
+        gap: 22px;
+      }
+
+      .method-card {
+        padding: 42px 24px 38px;
+        border-radius: 20px;
+      }
+
+      .method-card::before {
+        border-radius: 20px;
+      }
+
+      .method-number {
+        width: 92px;
+        height: 92px;
+        font-size: 2.8rem;
+      }
+
+      .cta-row {
+        margin-top: 38px;
+      }
+
+      .sticky-whatsapp {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 9999;
+        display: block;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: rgba(11, 11, 11, 0.92);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+      }
+
+      .sticky-whatsapp a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 58px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #D4AF37 0%, #E7C65B 100%);
+        color: #0B0B0B;
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 1.35;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 14px 40px rgba(212, 175, 55, 0.22);
+      }
+
+      .lp-page {
+        padding-bottom: 110px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero,
+      .section,
+      .final-cta {
+        padding-top: 62px;
+        padding-bottom: 62px;
+      }
+
+      .hero {
+        padding-top: 48px;
+        padding-bottom: 72px;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 10.5vw, 2.55rem);
+        line-height: 1.14;
+        letter-spacing: -0.35px;
+      }
+
+      .hero-sub,
+      .copy {
+        font-size: 1.0625rem;
+      }
+
+      .hero-visual {
+        width: 88%;
+      }
+
+      .hero-image {
+        max-height: 320px;
+      }
+
+      .cta {
+        min-height: 64px;
+        padding: 17px 18px;
+      }
+    }
+
+    /* ===== RESPONSIVE STABILITY LAYER ===== */
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .lp-page {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .hero,
+    .section,
+    .final-cta {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .inner,
+    .narrow {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .method-grid {
+        width: min(100%, 760px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .method-card:last-child {
+        grid-column: 1 / -1;
+        width: min(100%, 360px);
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .inner {
+        width: min(100%, 920px);
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-layout {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .hero-visual {
+        width: min(88%, 400px);
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero,
+      .section,
+      .final-cta {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .inner,
+      .narrow,
+      .hero-layout {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "eyebrow"
+          "title"
+          "visual"
+          "subtitle"
+          "pain"
+          "sharp"
+          "cta";
+      }
+
+      .hero-visual {
+        width: 88%;
+        max-width: 340px;
+        margin: 24px auto;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: auto;
+        max-height: 330px;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      h1 {
+        font-size: clamp(2.05rem, 10vw, 2.65rem);
+        line-height: 1.14;
+      }
+
+      h2 {
+        font-size: clamp(1.75rem, 8vw, 2.15rem);
+        line-height: 1.22;
+      }
+
+      .copy,
+      .hero-sub,
+      .method-subtitle {
+        font-size: 1.0625rem;
+        line-height: 1.72;
+      }
+
+      .pain-list,
+      .result-list,
+      .cost-grid,
+      .proof-list,
+      .method-grid,
+      .faq-panel {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .cost-grid,
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .lp-page {
+        padding-bottom: 110px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero,
+      .section,
+      .final-cta {
+        padding-top: 56px;
+        padding-bottom: 56px;
+      }
+
+      .hero {
+        padding-top: 44px;
+        padding-bottom: 64px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 10.5vw, 2.45rem);
+      }
+
+      .hero-visual {
+        width: 90%;
+      }
+
+      .hero-image {
+        max-height: 315px;
+      }
+
+      .cta {
+        min-height: 62px;
+        padding: 16px 18px;
+      }
+    }
+
+    /* ===== MOBILE CENTERING FIX ===== */
+    @media (max-width: 768px) {
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .lp-page {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .hero,
+      .section,
+      .final-cta {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+        overflow: visible;
+        box-sizing: border-box;
+      }
+
+      .inner,
+      .narrow,
+      .hero-layout {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+      }
+
+      .pain-list,
+      .result-list,
+      .cost-grid,
+      .proof-list,
+      .method-grid,
+      .faq-panel {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 0;
+        padding-right: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        box-sizing: border-box;
+      }
+
+      .proof-panel,
+      .faq-panel {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+      }
+
+      .pain-list li,
+      .result-list li,
+      .proof-list li,
+      .cost-item,
+      .faq-item,
+      .method-card,
+      .why-panel,
+      .premium-story-card,
+      .urgency-box,
+      .story-box {
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+        text-align: center;
+      }
+
+      .why-panel,
+      .premium-story-card,
+      .urgency-box {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      ul {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .copy,
+      .hero-sub,
+      .method-subtitle,
+      .micro {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .cta,
+      .small-cta {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .hero-visual {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-image {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    /* ===== TARGETED TEXT CENTERING FIX ===== */
+
+    section[aria-labelledby="personal-title"] .copy,
+    .why-panel .copy,
+    .cost-section .copy,
+    .personal-story-section .copy,
+    .premium-story-card .copy,
+    .method-subtitle,
+    .proof-section .copy,
+    .proof-panel,
+    .proof-list,
+    .proof-list li,
+    .final-cta .micro {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    section[aria-labelledby="personal-title"] .copy,
+    .why-panel .copy,
+    .cost-section .copy,
+    .personal-story-section .copy,
+    .premium-story-card .copy,
+    .method-subtitle {
+      max-width: 680px;
+    }
+
+    .proof-panel {
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .proof-list {
+      width: 100%;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 0;
+      padding-right: 0;
+      justify-items: center;
+    }
+
+    .proof-list li {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-caption {
+      display: block;
+      width: 100%;
+      max-width: 390px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .sharp {
+      width: 100%;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .final-cta .micro,
+    .cta-row .micro,
+    .micro {
+      display: block;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 768px) {
+      .hero-caption,
+      .sharp,
+      .final-cta .micro,
+      .cta-row .micro,
+      .micro,
+      .method-subtitle,
+      .why-panel .copy,
+      .cost-section .copy,
+      .personal-story-section .copy,
+      .premium-story-card .copy,
+      section[aria-labelledby="personal-title"] .copy {
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .proof-panel,
+      .proof-list,
+      .proof-list li {
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .proof-list {
+        padding-left: 0;
+        padding-right: 0;
+        justify-items: center;
+      }
+    }
+
+    /* ===== STRATEGY SHOWCASE - FINAL CLEAN VERSION ===== */
+
+    .strategy-showcase-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08), transparent 26rem),
+        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.06), transparent 28rem),
+        #0B0B0B;
+    }
+
+    .strategy-showcase-card {
+      width: min(100%, 1160px);
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 60px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+        rgba(10, 10, 10, 0.95);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .strategy-showcase-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .strategy-kicker {
+      display: inline-flex;
+      width: fit-content;
+      padding: 10px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      color: #D4AF37;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .strategy-copy-main,
+    .strategy-copy-secondary,
+    .strategy-copy-small {
+      margin: 0;
+      color: #F0F0F0;
+      font-size: clamp(1.02rem, 2vw, 1.14rem);
+      line-height: 1.78;
+      font-weight: 600;
+    }
+
+    .strategy-copy-small {
+      color: #CFCFCF;
+      font-size: clamp(0.96rem, 1.8vw, 1.03rem);
+    }
+
+    .strategy-points {
+      display: grid;
+      gap: 12px;
+      margin: 4px 0 2px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .strategy-points li {
+      position: relative;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #F0F0F0;
+      font-size: clamp(0.98rem, 1.8vw, 1.04rem);
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .strategy-points li::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-left: 10px;
+      border-radius: 50%;
+      background: #D4AF37;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    }
+
+    @media (min-width: 1025px) {
+      .strategy-showcase-card {
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: clamp(32px, 5vw, 68px);
+        align-items: center;
+      }
+
+      .strategy-showcase-copy {
+        order: 1;
+        text-align: right;
+      }
+
+      .strategy-showcase-card > figure {
+        order: 2;
+      }
+
+      .strategy-showcase-copy h2,
+      .strategy-copy-main,
+      .strategy-copy-secondary,
+      .strategy-copy-small {
+        margin-right: 0;
+        margin-left: auto;
+        text-align: right;
+      }
+
+      .strategy-kicker,
+      .strategy-showcase-copy .divider-small {
+        margin-right: 0;
+        margin-left: auto;
+      }
+
+      .strategy-points li {
+        text-align: right;
+      }
+
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .strategy-showcase-card {
+        display: grid;
+        gap: 30px;
+      }
+
+      .strategy-showcase-copy {
+        align-items: center;
+        text-align: center;
+      }
+
+      .strategy-kicker {
+        align-self: center;
+      }
+
+      .strategy-showcase-copy h2,
+      .strategy-copy-main,
+      .strategy-copy-secondary,
+      .strategy-copy-small {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .strategy-points li {
+        text-align: center;
+      }
+
+      .strategy-points li::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .strategy-showcase-section {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .strategy-showcase-card {
+        width: 100%;
+        max-width: 370px;
+        margin: 0 auto;
+        padding: 24px 14px;
+        border-radius: 24px;
+      }
+
+      .strategy-showcase-copy {
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .strategy-kicker {
+        align-self: center;
+        padding: 9px 14px;
+        font-size: 0.84rem;
+      }
+
+      .strategy-showcase-copy h2,
+      .strategy-copy-main,
+      .strategy-copy-secondary,
+      .strategy-copy-small {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+
+      .strategy-showcase-copy .divider-small {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .strategy-points {
+        width: 100%;
+        gap: 10px;
+      }
+
+      .strategy-points li {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        text-align: center;
+      }
+
+      .strategy-points li::before {
+        display: none;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+      .strategy-showcase-card {
+        max-width: 100%;
+        padding: 22px 12px;
+      }
+
+    }
+
+    /* ===== PREMIUM DIAGNOSIS VISUAL - SURGICAL REPLACEMENT ===== */
+
+    .premium-diagnosis-visual {
+      width: 100%;
+      margin: 0;
+    }
+
+    .premium-diagnosis-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px;
+      isolation: isolate;
+    }
+
+    .premium-diagnosis-glow {
+      position: absolute;
+      inset: 8% 3% -5% 3%;
+      z-index: -3;
+      border-radius: 46px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.26), transparent 54%),
+        radial-gradient(circle at 82% 78%, rgba(255, 255, 255, 0.06), transparent 42%);
+      filter: blur(24px);
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    .premium-diagnosis-border {
+      position: absolute;
+      inset: 30px -8px -8px 24px;
+      z-index: -2;
+      border-radius: 38px 38px 110px 38px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.20), rgba(255, 255, 255, 0.025)),
+        rgba(212, 175, 55, 0.035);
+      pointer-events: none;
+    }
+
+    .premium-diagnosis-frame {
+      position: relative;
+      padding: 12px;
+      border-radius: 38px 38px 112px 38px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.018)),
+        rgba(10, 10, 10, 0.96);
+      box-shadow:
+        0 34px 105px rgba(0, 0, 0, 0.56),
+        0 0 44px rgba(212, 175, 55, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .premium-diagnosis-frame::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      z-index: 2;
+      border-radius: 28px 28px 94px 28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.035), rgba(0,0,0,0.24));
+      pointer-events: none;
+    }
+
+    .premium-diagnosis-frame::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: 28px;
+      z-index: 3;
+      width: 94px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(212,175,55,1), transparent);
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    .premium-diagnosis-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      height: auto;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 28px 28px 94px 28px;
+      filter: contrast(1.04) saturate(0.98);
+    }
+
+    .premium-diagnosis-badge {
+      position: absolute;
+      right: 26px;
+      bottom: 26px;
+      z-index: 4;
+      max-width: 280px;
+      padding: 13px 17px;
+      border-radius: 18px 18px 34px 18px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: rgba(8, 8, 8, 0.78);
+      color: #FFFFFF;
+      font-size: clamp(0.88rem, 1.7vw, 0.98rem);
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: right;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    .premium-diagnosis-caption {
+      max-width: 430px;
+      margin: 20px auto 0;
+      color: #D9D9D9;
+      font-size: clamp(0.95rem, 1.8vw, 1.02rem);
+      line-height: 1.7;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Desktop */
+    @media (min-width: 1025px) {
+      .premium-diagnosis-card {
+        max-width: 520px;
+        margin: 0 auto 0 0;
+        padding: 22px;
+        transition: transform 0.25s ease;
+      }
+
+      .premium-diagnosis-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .premium-diagnosis-card:hover .premium-diagnosis-frame {
+        border-color: rgba(212, 175, 55, 0.54);
+        box-shadow:
+          0 42px 118px rgba(0, 0, 0, 0.60),
+          0 0 50px rgba(212, 175, 55, 0.17),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition: box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+
+      .premium-diagnosis-caption {
+        margin-right: 0;
+        margin-left: auto;
+        text-align: right;
+      }
+    }
+
+    /* Tablet */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .premium-diagnosis-card {
+        max-width: 430px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .premium-diagnosis-caption {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .premium-diagnosis-card {
+        max-width: 320px;
+        padding: 10px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .premium-diagnosis-glow {
+        inset: 10% 4% -4% 4%;
+        filter: blur(16px);
+        opacity: 0.72;
+      }
+
+      .premium-diagnosis-border {
+        inset: 18px -2px -2px 12px;
+        border-radius: 26px 26px 68px 26px;
+      }
+
+      .premium-diagnosis-frame {
+        padding: 8px;
+        border-radius: 26px 26px 68px 26px;
+      }
+
+      .premium-diagnosis-frame::before {
+        inset: 8px;
+        border-radius: 18px 18px 56px 18px;
+      }
+
+      .premium-diagnosis-frame::after {
+        top: 16px;
+        left: 18px;
+        width: 60px;
+      }
+
+      .premium-diagnosis-image {
+        aspect-ratio: 4 / 5;
+        border-radius: 18px 18px 56px 18px;
+        object-position: center top;
+      }
+
+      .premium-diagnosis-badge {
+        position: static;
+        max-width: 100%;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 14px 14px 24px 14px;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        text-align: center;
+      }
+
+      .premium-diagnosis-caption {
+        max-width: 290px;
+        margin-top: 14px;
+        font-size: 0.92rem;
+        line-height: 1.65;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .premium-diagnosis-card {
+        max-width: 292px;
+        padding: 9px;
+      }
+
+      .premium-diagnosis-frame {
+        border-radius: 22px 22px 60px 22px;
+      }
+
+      .premium-diagnosis-image {
+        border-radius: 15px 15px 50px 15px;
+      }
+
+      .premium-diagnosis-frame::before {
+        border-radius: 15px 15px 50px 15px;
+      }
+    }
+    /* ===== PREMIUM GOLD WHY PANEL ===== */
+
+    .why-section .why-panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.34) !important;
+      border-radius: 28px !important;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.13), transparent 38%),
+        linear-gradient(180deg, rgba(212, 175, 55, 0.075), rgba(255, 255, 255, 0.018)),
+        rgba(12, 12, 12, 0.96) !important;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.44),
+        0 0 42px rgba(212, 175, 55, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    }
+
+    .why-section .why-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(212, 175, 55, 0.62),
+        rgba(255, 255, 255, 0.08),
+        rgba(212, 175, 55, 0.22)
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .why-section .why-panel::after {
+      content: "";
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      width: 90px;
+      height: 2px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(212, 175, 55, 0.95),
+        transparent
+      );
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .why-section .why-panel .copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .why-section .why-panel .gold-text {
+      color: #D4AF37;
+      text-shadow: 0 0 16px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Desktop polish */
+    @media (min-width: 769px) {
+      .why-section .why-panel {
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      }
+
+      .why-section .why-panel:hover {
+        transform: translateY(-2px);
+        border-color: rgba(212, 175, 55, 0.46) !important;
+        box-shadow:
+          0 36px 105px rgba(0, 0, 0, 0.50),
+          0 0 56px rgba(212, 175, 55, 0.11),
+          inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .why-section .why-panel {
+        max-width: 360px !important;
+        border-radius: 22px !important;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.11), transparent 42%),
+          linear-gradient(180deg, rgba(212, 175, 55, 0.065), rgba(255, 255, 255, 0.018)),
+          rgba(12, 12, 12, 0.96) !important;
+        box-shadow:
+          0 22px 68px rgba(0, 0, 0, 0.40),
+          0 0 28px rgba(212, 175, 55, 0.07) !important;
+      }
+
+      .why-section .why-panel::before {
+        border-radius: 22px;
+        opacity: 0.62;
+      }
+
+      .why-section .why-panel::after {
+        top: 22px;
+        width: 68px;
+      }
+    }
+
+    /* ===== PREMIUM HERO IMAGE DESIGN ===== */
+
+    .hero-visual {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-premium-image-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 16px;
+      isolation: isolate;
+    }
+
+    .hero-premium-glow {
+      position: absolute;
+      inset: 8% 2% -5% 2%;
+      z-index: -3;
+      border-radius: 44px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.24), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.06), transparent 44%);
+      filter: blur(22px);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-premium-accent {
+      position: absolute;
+      inset: 28px -8px -8px 22px;
+      z-index: -2;
+      border-radius: 36px 36px 98px 36px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      background:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(255, 255, 255, 0.02)),
+        rgba(212, 175, 55, 0.035);
+      pointer-events: none;
+    }
+
+    .hero-premium-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 36px 36px 100px 36px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.018)),
+        rgba(10, 10, 10, 0.96);
+      box-shadow:
+        0 30px 86px rgba(0, 0, 0, 0.50),
+        0 0 38px rgba(212, 175, 55, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .hero-premium-frame::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      z-index: 2;
+      border-radius: 26px 26px 86px 26px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.20));
+      pointer-events: none;
+    }
+
+    .hero-premium-frame::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      z-index: 3;
+      width: 86px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(212,175,55,0.74), transparent);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .hero-premium-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 26px 26px 86px 26px;
+      filter: contrast(1.04) saturate(0.98);
+    }
+
+    @media (min-width: 1025px) {
+      .hero-premium-image-wrap {
+        max-width: 430px;
+        padding: 18px;
+      }
+
+      .hero-premium-frame {
+        border-radius: 38px 38px 108px 38px;
+      }
+
+      .hero-premium-image {
+        border-radius: 28px 28px 94px 28px;
+      }
+
+      .hero-premium-image-wrap,
+      .hero-premium-frame {
+        transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      }
+
+      .hero-premium-image-wrap:hover {
+        transform: translateY(-3px);
+      }
+
+      .hero-premium-image-wrap:hover .hero-premium-frame {
+        border-color: rgba(212, 175, 55, 0.52);
+        box-shadow:
+          0 38px 108px rgba(0, 0, 0, 0.58),
+          0 0 48px rgba(212, 175, 55, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-premium-image-wrap {
+        max-width: 296px;
+        padding: 10px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-premium-glow {
+        inset: 10% 4% -4% 4%;
+        filter: blur(14px);
+        opacity: 0.52;
+      }
+
+      .hero-premium-accent {
+        inset: 18px -4px -4px 12px;
+        border-radius: 26px 26px 70px 26px;
+        border-color: rgba(212, 175, 55, 0.14);
+        background:
+          linear-gradient(135deg, rgba(212, 175, 55, 0.10), rgba(255, 255, 255, 0.015)),
+          rgba(212, 175, 55, 0.018);
+      }
+
+      .hero-premium-frame {
+        padding: 8px;
+        border-radius: 26px 26px 70px 26px;
+      }
+
+      .hero-premium-frame::before {
+        inset: 8px;
+        border-radius: 18px 18px 58px 18px;
+      }
+
+      .hero-premium-frame::after {
+        top: 16px;
+        left: 18px;
+        width: 60px;
+        opacity: 0.58;
+      }
+
+      .hero-premium-image {
+        aspect-ratio: 4 / 5;
+        max-height: 300px;
+        border-radius: 18px 18px 58px 18px;
+        object-position: center top;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-premium-image-wrap {
+        max-width: 270px;
+        padding: 9px;
+      }
+
+      .hero-premium-frame {
+        border-radius: 22px 22px 58px 22px;
+      }
+
+      .hero-premium-image {
+        border-radius: 15px 15px 48px 15px;
+        max-height: 285px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-bottom: 86px;
+      }
+
+      .hero-visual {
+        margin-top: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- שינוי קישור וואטסאפ מרכזי: עדכנו כאן בלבד -->
+  <script>
+    const whatsappLink = "https://wa.me/972524780853?text=היי%20רון,%20נמאס%20לי%20להרגיש%20שאני%20טוב%20אבל%20לא%20מצליח%20לסגור.%20בוא%20נראה%20אם%20זה%20מתאים";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("[data-whatsapp]").forEach(function (link) {
+        link.href = whatsappLink;
+      });
+    });
+  </script>
+
+  <main class="lp-page">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="inner">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">למאמנים ויועצים שיודעים שיש להם ערך - אבל רוצים יותר לקוחות משלמים</p>
+            <h1 id="hero-title">
+              אתה יודע שאתה <span class="gold-text">מאמן טוב</span><br>
+              אבל העסק שלך עדיין לא נראה ככה
+            </h1>
+
+            <div class="hero-visual">
+              <div class="hero-premium-image-wrap">
+                <span class="hero-premium-glow" aria-hidden="true"></span>
+                <span class="hero-premium-accent" aria-hidden="true"></span>
+
+                <div class="hero-premium-frame">
+                  <img
+                    class="hero-image hero-premium-image"
+                    src="assets/images/ron-microphone.jpg"
+                    alt="רון חוביאן יושב עם מיקרופון"
+                  >
+                </div>
+              </div>
+              <p class="hero-note">
+                אני רואה את זה כל יום אצל מאמנים טובים - הבעיה היא לא היכולת שלך, אלא <span class="gold-text">השיטה</span>.
+              </p>
+              <span class="hero-caption">רון חוביאן - עוזר למאמנים ויועצים לסגור יותר לקוחות</span>
+            </div>
+
+            <p class="hero-sub">
+              לא כי חסר לך ידע.<br>
+              אלא כי אין לך דרך ברורה להביא פניות, להוביל שיחות ולסגור לקוחות.
+            </p>
+
+            <ul class="pain-list" aria-label="רשימת כאב">
+              <li>אתה מעלה סרטונים - בודק אחרי שעה... ואפילו אין תגובה</li>
+              <li>אתה מדבר עם מתעניינים - והם פשוט נעלמים</li>
+              <li>אתה מוריד מחירים ואפילו עובד בחינם</li>
+              <li>אתה נותן יותר מדי - ומקבל מעט מדי בחזרה</li>
+            </ul>
+
+            <p class="sharp">וזה שורף - כי אתה באמת יודע שאתה יכול יותר</p>
+
+            <div class="cta-row">
+              <a class="cta" data-whatsapp target="_blank" rel="noopener">נמאס לי להרגיש שאני טוב - אבל לא מצליח לסגור</a>
+              <span class="micro">לוקח פחות מדקה - ללא התחייבות</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL -->
+    <section class="section alt" aria-labelledby="personal-title">
+      <div class="narrow">
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="personal-title">אם אתה מרגיש שזה אתה<br>זה עליך</h2>
+        <p class="copy">
+          אני רואה את זה כל יום אצל מאמנים.
+        </p>
+        <p class="copy">
+          יש לך את הידע והניסיון, יש לך ערך אמיתי לעולם<br>
+          אבל אין מספיק אנשים שמגיעים אליך.
+        </p>
+        <p class="copy">
+          אתה לא צריך להמשיך להישאר תקוע באותו המקום<br>
+          כל מה שאתה צריך זה לשנות את הדרך שבה אתה מביא וסוגר לקוחות.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section why-section" aria-labelledby="why-title">
+      <div class="narrow">
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="why-title">למה זה קורה גם למאמנים טובים?</h2>
+
+        <div class="why-panel">
+          <p class="copy">
+            כי להיות טוב באימון<br>
+            ולהיות ברור במכירה הם שני דברים שונים.
+          </p>
+          <p class="copy">
+            אתה יכול לדעת לעזור לאנשים.
+          </p>
+          <p class="copy">
+            אבל אם המסר שלך לא חד,<br>
+            אם השיחה לא מובלת נכון,<br>
+            ואם ההצעה שלך לא ברורה -
+          </p>
+          <p class="copy">
+            הלקוח פשוט לא מתקדם.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COST -->
+    <section class="section cost-section" aria-labelledby="cost-title">
+      <div class="narrow">
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="cost-title">זה עולה לך יותר ממה שאתה חושב</h2>
+
+        <p class="copy">זה לא רק עוד לקוח שלא נסגר.</p>
+
+        <p class="copy">
+          זה עוד חודש שאתה עובד קשה -<br>
+          בלי יציבות אמיתית.
+        </p>
+
+        <p class="copy">
+          עוד פוסט.<br>
+          עוד שיחה.<br>
+          עוד "אני אחשוב על זה".
+        </p>
+
+        <p class="copy">
+          וכל פעם שזה קורה,<br>
+          אתה לא רק <span class="gold-text">מפסיד כסף</span>.
+        </p>
+
+        <p class="copy">
+          אתה מאבד ביטחון.<br>
+          אתה מתחיל לפקפק בעצמך.<br>
+          ואתה מתרגל לעבוד קשה בלי לראות תוצאה ברורה.
+        </p>
+
+        <p class="copy">הבעיה היא לא שאין לך מה לתת.</p>
+
+        <p class="copy">
+          הבעיה היא שאין לך דרך ברורה<br>
+          להפוך את הערך שלך ל<span class="gold-text">לקוחות משלמים</span>.
+        </p>
+
+        <div class="cost-grid" aria-label="המחיר העסקי והרגשי">
+          <article class="cost-item">
+            <h3>המחיר העסקי</h3>
+            <p>
+              פחות פניות.<br>
+              פחות הכנסה.<br>
+              פחות יציבות.<br>
+              יותר תלות במזל.
+            </p>
+          </article>
+
+          <article class="cost-item">
+            <h3>המחיר הרגשי</h3>
+            <p>
+              ירידה בביטחון.<br>
+              ספק עצמי.<br>
+              תחושה שאתה עובד קשה<br>
+              ולא באמת מתקדם.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section personal-story-section" aria-labelledby="story-title">
+      <div class="inner">
+        <div class="premium-story-card">
+          <span class="divider-small" aria-hidden="true"></span>
+          <h2 id="story-title">גם אני הייתי שם</h2>
+
+          <p class="copy">אני מכיר את המקום הזה מקרוב.</p>
+
+          <p class="copy">
+            לדעת שיש לך מה לתת,<br>
+            אבל בלי שיטה שמביאה לקוחות וסוגרת אותם.
+          </p>
+
+          <p class="copy">
+            להסביר יותר מדי.<br>
+            להוריד מחירים.<br>
+            לתת ערך בלי סוף -<br>
+            ועדיין לא להרגיש שיש לך שליטה.
+          </p>
+
+          <p class="copy">עד שהבנתי משהו פשוט:</p>
+
+          <p class="copy">
+            מאמן טוב לא צריך להפוך לאיש מכירות אגרסיבי.
+          </p>
+
+          <p class="copy">
+            הוא צריך <span class="gold-text">שיטה ברורה</span>.
+          </p>
+
+          <p class="copy">
+            דרך שמביאה את האנשים הנכונים,<br>
+            מובילה אותם לשיחה,<br>
+            ועוזרת להם להבין למה דווקא הוא האדם שיכול לעזור להם.
+          </p>
+
+          <p class="copy">
+            וזה בדיוק מה שאני בונה עם מאמנים ויועצים.
+          </p>
+
+          <span class="small-cta">אם זה המקום שאתה נמצא בו - הגיע הזמן לעשות סדר.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRATEGY SHOWCASE -->
+    <section class="section strategy-showcase-section" aria-labelledby="strategy-showcase-title">
+      <div class="inner">
+        <div class="strategy-showcase-card">
+          <div class="strategy-showcase-copy">
+            <span class="strategy-kicker">אבחון עסקי חד - בלי ניחושים</span>
+            <span class="divider-small" aria-hidden="true"></span>
+            <h2 id="strategy-showcase-title">כאן מבינים איפה אתה מאבד לקוחות</h2>
+            <p class="strategy-copy-main">
+              לא עוד לנחש למה אנשים מתעניינים - ונעלמים.
+            </p>
+
+            <p class="strategy-copy-secondary">
+              בשיחה אחת אנחנו בודקים את מה שבאמת קובע:<br>
+              המסר שלך, ההצעה שלך, התמחור שלך<br>
+              והדרך שבה אתה מוביל שיחה.
+            </p>
+
+            <ul class="strategy-points">
+              <li>מה במסר לא גורם לאדם לעצור</li>
+              <li>איפה השיחה מפסיקה להוביל</li>
+              <li>מה גורם ללקוח להתלבט במקום לסגור</li>
+            </ul>
+
+            <p class="strategy-copy-small">
+              המטרה היא לא לתת לך עוד טיפ.<br>
+              המטרה היא למצוא את הנקודה שבה העסק נתקע -<br>
+              ולבנות דרך ברורה לסגור יותר בביטחון.
+            </p>
+          </div>
+
+          <figure class="premium-diagnosis-visual">
+            <div class="premium-diagnosis-card">
+              <span class="premium-diagnosis-glow" aria-hidden="true"></span>
+              <span class="premium-diagnosis-border" aria-hidden="true"></span>
+
+              <div class="premium-diagnosis-frame">
+                <img
+                  src="assets/images/ron-headset.png"
+                  alt="רון חוביאן עם אוזניה"
+                  class="premium-diagnosis-image"
+                  loading="lazy"
+                />
+
+                <div class="premium-diagnosis-badge">
+                  שיחה אחת טובה יכולה לעשות סדר בעסק שלם
+                </div>
+              </div>
+            </div>
+
+            <figcaption class="premium-diagnosis-caption">
+              אני רואה את זה כל יום אצל מאמנים טובים -<br>
+              הבעיה היא לא היכולת שלך, אלא השיטה.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section class="section alt" aria-labelledby="method-title">
+      <div class="inner">
+        <p class="eyebrow">אני עובד בדיוק עם אנשים במצב הזה</p>
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="method-title">השיטה של <span class="gold-text">Ron Hubian</span></h2>
+        <p class="method-subtitle">
+          שלושה שלבים פשוטים שעושים סדר בדרך שבה אתה מביא פניות, מוביל שיחות וסוגר לקוחות.
+        </p>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-number">1</span>
+            <h3>דיוק המסר</h3>
+            <p>לחדד את המסר שלך כדי שהאנשים הנכונים יבינו מיד שזה בשבילם.</p>
+          </article>
+
+          <article class="method-card">
+            <span class="method-number">2</span>
+            <h3>שיחה שמובילה</h3>
+            <p>להוביל שיחה ברורה, בלי לגמגם, בלי ללחוץ ובלי לאבד שליטה.</p>
+          </article>
+
+          <article class="method-card">
+            <span class="method-number">3</span>
+            <h3>סגירה בטוחה</h3>
+            <p>להפוך מתעניין ללקוח משלם - בלי לרדוף ובלי להוריד מחיר.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="section" aria-labelledby="result-title">
+      <div class="narrow">
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="result-title">בסוף השיחה אתה תראה בדיוק איפה זה נתקע</h2>
+
+        <ul class="result-list">
+          <li>למה אין מספיק פניות</li>
+          <li>איפה המתעניין נעלם</li>
+          <li>איפה אתה מאבד כסף</li>
+          <li>מה לשנות כדי לסגור יותר לקוחות</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROOF -->
+    <section class="section proof-section" aria-labelledby="proof-title">
+      <div class="inner">
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="proof-title">אני רואה את זה שוב ושוב אצל מאמנים</h2>
+
+        <div class="proof-panel">
+          <ul class="proof-list" aria-label="מקרים אמיתיים">
+            <li>מאמן שמעלה תוכן כל שבוע - אבל אין פניות.</li>
+            <li>יועצת שמקבלת שיחות - אבל כמעט לא סוגרת.</li>
+            <li>מאמן שיודע לעזור - אבל לא יודע איך לתמחר.</li>
+            <li>נותן שירות שמרגיש שהוא חייב להוכיח את עצמו בחינם.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- URGENCY -->
+    <section class="section alt" aria-labelledby="urgency-title">
+      <div class="inner">
+        <div class="urgency-box">
+          <span class="divider-small" aria-hidden="true"></span>
+          <h2 id="urgency-title">זה לא חייב להיות קשה</h2>
+          <p class="copy">
+            כל מה שאתה צריך בשביל זה שיטה<br>
+            שתרוץ לאורך זמן.
+          </p>
+          <p class="copy">
+            שבאמת עובדת - בלי ניחושים.
+          </p>
+          <p class="copy">
+            מה שבטוח -<br>
+            אם לא תשנה את הדרך<br>
+            ואת החשיבה העסקית,<br>
+            זה יישאר בדיוק ככה.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" aria-labelledby="faq-title">
+      <div class="inner">
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="faq-title">שאלות שעולות לפני שיחה</h2>
+
+        <div class="faq-panel">
+          <article class="faq-item">
+            <h3>זה מתאים גם אם אני בתחילת הדרך?</h3>
+            <p>כן, כל עוד יש לך ידע מקצועי ואתה רוצה לבנות סביבו עסק אמיתי.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>מה אם אני לא טוב במכירות?</h3>
+            <p>בדיוק בשביל זה. המטרה היא לא להפוך אותך לאיש מכירות אגרסיבי, אלא ללמד אותך להוביל שיחה בצורה טבעית וברורה.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>מה אם אין לי הרבה פניות כרגע?</h3>
+            <p>אז נבדוק קודם את המסר, ההצעה והדרך שבה אתה מייצר עניין. יש דרך להתחיל מכל נקודה.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>זו פגישת מכירה או אבחון אמיתי?</h3>
+            <p>זו שיחת אבחון. אם אראה שזה מתאים - אגיד לך מה הצעד הבא. אם לא - אגיד לך גם את זה.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="narrow">
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="final-title">אם נמאס לך להישאר באותו מקום<br>בוא נראה מה צריך לשנות</h2>
+        <a class="cta" data-whatsapp target="_blank" rel="noopener">נמאס לי להרגיש שאני טוב - אבל לא מצליח לסגור</a>
+        <span class="micro">לוקח פחות מדקה - ללא התחייבות</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-whatsapp" aria-label="כפתור וואטסאפ דביק">
+    <a data-whatsapp target="_blank" rel="noopener">
+      נמאס לי להרגיש שאני טוב - אבל לא מצליח לסגור
+    </a>
+  </div>
+</body>
+</html>
+
