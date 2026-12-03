@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>השיטה של Ron Hubian למאמנים ויועצים</title>
+  <title>פגישת דיוק עסקי עם רון חוביאן | GoldenFlow</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap');
 
@@ -108,12 +108,10 @@
       display: grid;
       grid-template-areas:
         "eyebrow"
-        "title"
-        "subtitle"
-        "visual"
-        "pain"
-        "sharp"
-        "cta";
+          "title"
+          "subtitle"
+          "cta"
+          "visual";
       gap: 0;
       align-items: center;
     }
@@ -657,8 +655,6 @@
           "visual eyebrow"
           "visual title"
           "visual subtitle"
-          "visual pain"
-          "visual sharp"
           "visual cta";
         column-gap: clamp(40px, 5vw, 80px);
         direction: ltr;
@@ -950,11 +946,9 @@
         grid-template-areas:
           "eyebrow"
           "title"
-          "visual"
           "subtitle"
-          "pain"
-          "sharp"
-          "cta";
+          "cta"
+          "visual";
       }
 
       .hero-visual {
@@ -2067,7 +2061,7 @@
 <body>
   <!-- שינוי קישור וואטסאפ מרכזי: עדכנו כאן בלבד -->
   <script>
-    const whatsappLink = "https://wa.me/972524780853?text=היי%20רון,%20נמאס%20לי%20להרגיש%20שאני%20טוב%20אבל%20לא%20מצליח%20לסגור.%20בוא%20נראה%20אם%20זה%20מתאים";
+    const whatsappLink = "https://wa.me/972524780853?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%9D%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%93%D7%99%D7%95%D7%A7%20%D7%94%D7%A2%D7%A1%D7%A7%D7%99%20%D7%9E%D7%AA%D7%90%D7%99%D7%9E%D7%94%20%D7%9C%D7%99.";
 
     document.addEventListener("DOMContentLoaded", function () {
       document.querySelectorAll("[data-whatsapp]").forEach(function (link) {
@@ -2082,11 +2076,13 @@
       <div class="inner">
         <div class="hero-layout">
           <div class="hero-copy">
-            <p class="eyebrow">למאמנים ויועצים שיודעים שיש להם ערך - אבל רוצים יותר לקוחות משלמים</p>
-            <h1 id="hero-title">
-              אתה יודע שאתה <span class="gold-text">מאמן טוב</span><br>
-              אבל העסק שלך עדיין לא נראה ככה
-            </h1>
+            <p class="eyebrow">למאמנים, ליועצים ולבעלי עסקי שירות</p>
+            <h1 id="hero-title">מאיפה יגיע <span class="gold-text">הלקוח הבא שלך?</span></h1>
+            <p class="hero-sub">אחרי 90 דקות תדע מה להציע, כמה לבקש ולמי לפנות השבוע.</p>
+            <div class="cta-row">
+              <span class="micro">פגישת דיוק עסקי עם רון חוביאן</span>
+              <a class="cta" data-whatsapp target="_blank" rel="noopener">לבדוק אם הפגישה מתאימה לי</a>
+            </div>
 
             <div class="hero-visual">
               <div class="hero-premium-image-wrap">
@@ -2101,218 +2097,51 @@
                   >
                 </div>
               </div>
-              <p class="hero-note">
-                אני רואה את זה כל יום אצל מאמנים טובים - הבעיה היא לא היכולת שלך, אלא <span class="gold-text">השיטה</span>.
-              </p>
-              <span class="hero-caption">רון חוביאן - עוזר למאמנים ויועצים לסגור יותר לקוחות</span>
-            </div>
-
-            <p class="hero-sub">
-              לא כי חסר לך ידע.<br>
-              אלא כי אין לך דרך ברורה להביא פניות, להוביל שיחות ולסגור לקוחות.
-            </p>
-
-            <ul class="pain-list" aria-label="רשימת כאב">
-              <li>אתה מעלה סרטונים - בודק אחרי שעה... ואפילו אין תגובה</li>
-              <li>אתה מדבר עם מתעניינים - והם פשוט נעלמים</li>
-              <li>אתה מוריד מחירים ואפילו עובד בחינם</li>
-              <li>אתה נותן יותר מדי - ומקבל מעט מדי בחזרה</li>
-            </ul>
-
-            <p class="sharp">וזה שורף - כי אתה באמת יודע שאתה יכול יותר</p>
-
-            <div class="cta-row">
-              <a class="cta" data-whatsapp target="_blank" rel="noopener">נמאס לי להרגיש שאני טוב - אבל לא מצליח לסגור</a>
-              <span class="micro">לוקח פחות מדקה - ללא התחייבות</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PERSONAL -->
     <section class="section alt" aria-labelledby="personal-title">
       <div class="narrow">
         <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="personal-title">אם אתה מרגיש שזה אתה<br>זה עליך</h2>
-        <p class="copy">
-          אני רואה את זה כל יום אצל מאמנים.
-        </p>
-        <p class="copy">
-          יש לך את הידע והניסיון, יש לך ערך אמיתי לעולם<br>
-          אבל אין מספיק אנשים שמגיעים אליך.
-        </p>
-        <p class="copy">
-          אתה לא צריך להמשיך להישאר תקוע באותו המקום<br>
-          כל מה שאתה צריך זה לשנות את הדרך שבה אתה מביא וסוגר לקוחות.
-        </p>
+        <h2 id="personal-title">״רגע, מה בדיוק אתה מציע?״</h2>
+        <p class="copy">נניח שמישהו שואל אותך את זה. אתה מספר לו על הניסיון שלך, נותן דוגמה ואז עוד אחת. בסוף הוא עדיין שואל ״אז מה בעצם מקבלים?״</p>
+        <p class="copy">עם השאלה הזאת נעבוד. ניקח את השירות שאתה רוצה למכור וננסח תשובה שתרגיש בנוח להגיד גם בשיחה הבאה.</p>
       </div>
     </section>
 
-    <!-- WHY -->
-    <section class="section why-section" aria-labelledby="why-title">
-      <div class="narrow">
-        <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="why-title">למה זה קורה גם למאמנים טובים?</h2>
-
-        <div class="why-panel">
-          <p class="copy">
-            כי להיות טוב באימון<br>
-            ולהיות ברור במכירה הם שני דברים שונים.
-          </p>
-          <p class="copy">
-            אתה יכול לדעת לעזור לאנשים.
-          </p>
-          <p class="copy">
-            אבל אם המסר שלך לא חד,<br>
-            אם השיחה לא מובלת נכון,<br>
-            ואם ההצעה שלך לא ברורה -
-          </p>
-          <p class="copy">
-            הלקוח פשוט לא מתקדם.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- COST -->
-    <section class="section cost-section" aria-labelledby="cost-title">
-      <div class="narrow">
-        <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="cost-title">זה עולה לך יותר ממה שאתה חושב</h2>
-
-        <p class="copy">זה לא רק עוד לקוח שלא נסגר.</p>
-
-        <p class="copy">
-          זה עוד חודש שאתה עובד קשה -<br>
-          בלי יציבות אמיתית.
-        </p>
-
-        <p class="copy">
-          עוד פוסט.<br>
-          עוד שיחה.<br>
-          עוד "אני אחשוב על זה".
-        </p>
-
-        <p class="copy">
-          וכל פעם שזה קורה,<br>
-          אתה לא רק <span class="gold-text">מפסיד כסף</span>.
-        </p>
-
-        <p class="copy">
-          אתה מאבד ביטחון.<br>
-          אתה מתחיל לפקפק בעצמך.<br>
-          ואתה מתרגל לעבוד קשה בלי לראות תוצאה ברורה.
-        </p>
-
-        <p class="copy">הבעיה היא לא שאין לך מה לתת.</p>
-
-        <p class="copy">
-          הבעיה היא שאין לך דרך ברורה<br>
-          להפוך את הערך שלך ל<span class="gold-text">לקוחות משלמים</span>.
-        </p>
-
-        <div class="cost-grid" aria-label="המחיר העסקי והרגשי">
-          <article class="cost-item">
-            <h3>המחיר העסקי</h3>
-            <p>
-              פחות פניות.<br>
-              פחות הכנסה.<br>
-              פחות יציבות.<br>
-              יותר תלות במזל.
-            </p>
-          </article>
-
-          <article class="cost-item">
-            <h3>המחיר הרגשי</h3>
-            <p>
-              ירידה בביטחון.<br>
-              ספק עצמי.<br>
-              תחושה שאתה עובד קשה<br>
-              ולא באמת מתקדם.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- STORY -->
-    <section class="section personal-story-section" aria-labelledby="story-title">
+    <section class="section" aria-labelledby="method-title">
       <div class="inner">
-        <div class="premium-story-card">
-          <span class="divider-small" aria-hidden="true"></span>
-          <h2 id="story-title">גם אני הייתי שם</h2>
-
-          <p class="copy">אני מכיר את המקום הזה מקרוב.</p>
-
-          <p class="copy">
-            לדעת שיש לך מה לתת,<br>
-            אבל בלי שיטה שמביאה לקוחות וסוגרת אותם.
-          </p>
-
-          <p class="copy">
-            להסביר יותר מדי.<br>
-            להוריד מחירים.<br>
-            לתת ערך בלי סוף -<br>
-            ועדיין לא להרגיש שיש לך שליטה.
-          </p>
-
-          <p class="copy">עד שהבנתי משהו פשוט:</p>
-
-          <p class="copy">
-            מאמן טוב לא צריך להפוך לאיש מכירות אגרסיבי.
-          </p>
-
-          <p class="copy">
-            הוא צריך <span class="gold-text">שיטה ברורה</span>.
-          </p>
-
-          <p class="copy">
-            דרך שמביאה את האנשים הנכונים,<br>
-            מובילה אותם לשיחה,<br>
-            ועוזרת להם להבין למה דווקא הוא האדם שיכול לעזור להם.
-          </p>
-
-          <p class="copy">
-            וזה בדיוק מה שאני בונה עם מאמנים ויועצים.
-          </p>
-
-          <span class="small-cta">אם זה המקום שאתה נמצא בו - הגיע הזמן לעשות סדר.</span>
+        <span class="divider-small" aria-hidden="true"></span>
+        <h2 id="method-title">עם מה תצא מהפגישה?</h2>
+        <div class="method-grid">
+          <article class="method-card">
+            <h3>הצעה במשפט אחד</h3>
+            <p>נגדיר למי השירות מתאים ומה הלקוח מקבל, וננסח את זה במילים שלך.</p>
+          </article>
+          <article class="method-card">
+            <h3>מחיר שתוכל להגיד בשיחה</h3>
+            <p>נחליט מה כלול בשירות וכמה לבקש עליו.</p>
+          </article>
+          <article class="method-card">
+            <h3>פעולה אחת לשבוע הקרוב</h3>
+            <p>אם מישהו כבר התעניין, אפשר לחזור אליו עם ההצעה. אם עוד אין לך פניות, נבחר אדם שהשירות יכול להתאים לו וננסח איך להציע לו אותו בפעם הראשונה.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- STRATEGY SHOWCASE -->
-    <section class="section strategy-showcase-section" aria-labelledby="strategy-showcase-title">
+    <section class="section strategy-showcase-section" aria-labelledby="example-title">
       <div class="inner">
         <div class="strategy-showcase-card">
           <div class="strategy-showcase-copy">
-            <span class="strategy-kicker">אבחון עסקי חד - בלי ניחושים</span>
-            <span class="divider-small" aria-hidden="true"></span>
-            <h2 id="strategy-showcase-title">כאן מבינים איפה אתה מאבד לקוחות</h2>
-            <p class="strategy-copy-main">
-              לא עוד לנחש למה אנשים מתעניינים - ונעלמים.
-            </p>
-
-            <p class="strategy-copy-secondary">
-              בשיחה אחת אנחנו בודקים את מה שבאמת קובע:<br>
-              המסר שלך, ההצעה שלך, התמחור שלך<br>
-              והדרך שבה אתה מוביל שיחה.
-            </p>
-
-            <ul class="strategy-points">
-              <li>מה במסר לא גורם לאדם לעצור</li>
-              <li>איפה השיחה מפסיקה להוביל</li>
-              <li>מה גורם ללקוח להתלבט במקום לסגור</li>
-            </ul>
-
-            <p class="strategy-copy-small">
-              המטרה היא לא לתת לך עוד טיפ.<br>
-              המטרה היא למצוא את הנקודה שבה העסק נתקע -<br>
-              ולבנות דרך ברורה לסגור יותר בביטחון.
-            </p>
+            <span class="strategy-kicker">דוגמה להמחשה</span>
+            <h2 id="example-title">נניח שאתה יועץ קריירה.</h2>
+            <p class="strategy-copy-secondary"><strong>לפני</strong> — ״אני עוזר לאנשים להתקדם בקריירה.״</p>
+            <p class="strategy-copy-main"><strong>אחרי</strong> — ״יש לך ראיון עבודה בקרוב? בפגישה נעבור על המשרה ונתרגל איך לספר על הניסיון שלך עם דוגמאות מהעבודה.״</p>
           </div>
-
           <figure class="premium-diagnosis-visual">
             <div class="premium-diagnosis-card">
               <span class="premium-diagnosis-glow" aria-hidden="true"></span>
@@ -2325,135 +2154,9 @@
                   class="premium-diagnosis-image"
                   loading="lazy"
                 />
-
-                <div class="premium-diagnosis-badge">
-                  שיחה אחת טובה יכולה לעשות סדר בעסק שלם
-                </div>
               </div>
             </div>
-
-            <figcaption class="premium-diagnosis-caption">
-              אני רואה את זה כל יום אצל מאמנים טובים -<br>
-              הבעיה היא לא היכולת שלך, אלא השיטה.
-            </figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- METHOD -->
-    <section class="section alt" aria-labelledby="method-title">
-      <div class="inner">
-        <p class="eyebrow">אני עובד בדיוק עם אנשים במצב הזה</p>
-        <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="method-title">השיטה של <span class="gold-text">Ron Hubian</span></h2>
-        <p class="method-subtitle">
-          שלושה שלבים פשוטים שעושים סדר בדרך שבה אתה מביא פניות, מוביל שיחות וסוגר לקוחות.
-        </p>
-
-        <div class="method-grid">
-          <article class="method-card">
-            <span class="method-number">1</span>
-            <h3>דיוק המסר</h3>
-            <p>לחדד את המסר שלך כדי שהאנשים הנכונים יבינו מיד שזה בשבילם.</p>
-          </article>
-
-          <article class="method-card">
-            <span class="method-number">2</span>
-            <h3>שיחה שמובילה</h3>
-            <p>להוביל שיחה ברורה, בלי לגמגם, בלי ללחוץ ובלי לאבד שליטה.</p>
-          </article>
-
-          <article class="method-card">
-            <span class="method-number">3</span>
-            <h3>סגירה בטוחה</h3>
-            <p>להפוך מתעניין ללקוח משלם - בלי לרדוף ובלי להוריד מחיר.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESULT -->
-    <section class="section" aria-labelledby="result-title">
-      <div class="narrow">
-        <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="result-title">בסוף השיחה אתה תראה בדיוק איפה זה נתקע</h2>
-
-        <ul class="result-list">
-          <li>למה אין מספיק פניות</li>
-          <li>איפה המתעניין נעלם</li>
-          <li>איפה אתה מאבד כסף</li>
-          <li>מה לשנות כדי לסגור יותר לקוחות</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- PROOF -->
-    <section class="section proof-section" aria-labelledby="proof-title">
-      <div class="inner">
-        <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="proof-title">אני רואה את זה שוב ושוב אצל מאמנים</h2>
-
-        <div class="proof-panel">
-          <ul class="proof-list" aria-label="מקרים אמיתיים">
-            <li>מאמן שמעלה תוכן כל שבוע - אבל אין פניות.</li>
-            <li>יועצת שמקבלת שיחות - אבל כמעט לא סוגרת.</li>
-            <li>מאמן שיודע לעזור - אבל לא יודע איך לתמחר.</li>
-            <li>נותן שירות שמרגיש שהוא חייב להוכיח את עצמו בחינם.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- URGENCY -->
-    <section class="section alt" aria-labelledby="urgency-title">
-      <div class="inner">
-        <div class="urgency-box">
-          <span class="divider-small" aria-hidden="true"></span>
-          <h2 id="urgency-title">זה לא חייב להיות קשה</h2>
-          <p class="copy">
-            כל מה שאתה צריך בשביל זה שיטה<br>
-            שתרוץ לאורך זמן.
-          </p>
-          <p class="copy">
-            שבאמת עובדת - בלי ניחושים.
-          </p>
-          <p class="copy">
-            מה שבטוח -<br>
-            אם לא תשנה את הדרך<br>
-            ואת החשיבה העסקית,<br>
-            זה יישאר בדיוק ככה.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section faq-section" aria-labelledby="faq-title">
-      <div class="inner">
-        <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="faq-title">שאלות שעולות לפני שיחה</h2>
-
-        <div class="faq-panel">
-          <article class="faq-item">
-            <h3>זה מתאים גם אם אני בתחילת הדרך?</h3>
-            <p>כן, כל עוד יש לך ידע מקצועי ואתה רוצה לבנות סביבו עסק אמיתי.</p>
-          </article>
-
-          <article class="faq-item">
-            <h3>מה אם אני לא טוב במכירות?</h3>
-            <p>בדיוק בשביל זה. המטרה היא לא להפוך אותך לאיש מכירות אגרסיבי, אלא ללמד אותך להוביל שיחה בצורה טבעית וברורה.</p>
-          </article>
-
-          <article class="faq-item">
-            <h3>מה אם אין לי הרבה פניות כרגע?</h3>
-            <p>אז נבדוק קודם את המסר, ההצעה והדרך שבה אתה מייצר עניין. יש דרך להתחיל מכל נקודה.</p>
-          </article>
-
-          <article class="faq-item">
-            <h3>זו פגישת מכירה או אבחון אמיתי?</h3>
-            <p>זו שיחת אבחון. אם אראה שזה מתאים - אגיד לך מה הצעד הבא. אם לא - אגיד לך גם את זה.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -2462,16 +2165,17 @@
     <section class="final-cta" aria-labelledby="final-title">
       <div class="narrow">
         <span class="divider-small" aria-hidden="true"></span>
-        <h2 id="final-title">אם נמאס לך להישאר באותו מקום<br>בוא נראה מה צריך לשנות</h2>
-        <a class="cta" data-whatsapp target="_blank" rel="noopener">נמאס לי להרגיש שאני טוב - אבל לא מצליח לסגור</a>
-        <span class="micro">לוקח פחות מדקה - ללא התחייבות</span>
+        <h2 id="final-title">הפגישה מתאימה לי?</h2>
+        <p class="copy">אם אתה בתחילת הדרך ומנסה לנסח הצעה ראשונה, או שכבר יש לך לקוחות ועדיין קשה לך להסביר מה אתה מציע או להחליט למי לפנות עכשיו, זו פגישה שאפשר לעבוד בה בדיוק על זה. היא עומדת בפני עצמה.</p>
+        <p class="copy">בלחיצה ייפתח וואטסאפ. כתוב לי בקצרה מה השירות שלך ואיפה אתה מתלבט, ונבדוק יחד אם הפגישה מתאימה לך.</p>
+        <a class="cta" data-whatsapp target="_blank" rel="noopener">לבדוק אם הפגישה מתאימה לי</a>
       </div>
     </section>
   </main>
 
   <div class="sticky-whatsapp" aria-label="כפתור וואטסאפ דביק">
     <a data-whatsapp target="_blank" rel="noopener">
-      נמאס לי להרגיש שאני טוב - אבל לא מצליח לסגור
+      לבדוק אם הפגישה מתאימה לי
     </a>
   </div>
 </body>
